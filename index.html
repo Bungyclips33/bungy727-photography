@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BUNGY727 Photography</title>
+<style>body{margin:0;background:#0a0a0a;color:#fff;font-family:Arial} header{padding:16px 20px;display:flex;justify-content:space-between;border-bottom:1px solid #222} header b{letter-spacing:2px} nav a{color:#fff;text-decoration:none;margin-left:14px;font-size:14px} .wrap{max-width:1000px;margin:0 auto;padding:20px} .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px} .card{background:#111;border:1px solid #222;border-radius:12px;overflow:hidden;cursor:pointer} .card img{width:100%;height:280px;object-fit:cover;display:block;background:#222} .card div{padding:12px} small{color:#aaa} .btn{background:#fff;color:#000;border:0;padding:12px 18px;border-radius:999px;font-weight:700;cursor:pointer;width:100%} input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#111;color:#fff;margin:6px 0} .hidden{display:none}</style>
+</head><body>
+<header><b>BUNGY727 PHOTOGRAPHY</b><nav><a href="#" onclick="show('home');return false">Home</a><a href="#" onclick="show('admin');return false">Owner Admin</a></nav></header>
+<div class="wrap">
+<div id="home"><h2>Gallery</h2><p><small>Tap any photo to see its package + bonus photos.</small></p><div id="galGrid" class="grid"></div></div>
+<div id="detailPage" class="hidden"><button class="btn" onclick="show('home')" style="width:auto">← Back</button><div id="detail"></div></div>
+<div id="admin" class="hidden"><h2>Owner Admin</h2>
+<h3>Upload Bonus Photo</h3>
+<p><small>For a bonus photo: Upload it, set Status to <b>Package only</b>, put the main photo's ID in <b>Package For</b>.</small></p>
+<label>Photo <input type="file" id="f" accept="image/*"></label>
+<label>Title <input type="text" id="t" placeholder="Title"></label>
+<label>Date <input type="date" id="d" value="2026-11-14"></label>
+<label>Price <input type="number" id="p" value="100"></label>
+<label>Status <select id="status"><option value="Public">Public — shows in gallery</option><option value="Package only">Package only — HIDDEN from gallery, only in its package</option></select></label>
+<label>Package For — Photo ID <input type="text" id="pkgFor" placeholder="Example: 2"></label>
+<button class="btn" onclick="quickPublish()" style="background:#00e676">Quick Upload / Quick Publish</button>
+<p><small>Quick Publish downloads new artworks.json. Upload that + your .jpg to GitHub together.</small></p>
+<h3>All Photos — Photo IDs</h3><div id="removeList"></div>
+</div></div>
+<script>
+let data=[];
+fetch('artworks.json').then(r=>r.json()).then(j=>{data=j;render()}).catch(()=>{document.getElementById('galGrid').innerHTML='<p>Upload artworks.json + photos to GitHub.</p>'});
+function card(a){return `<div class="card" onclick="openDetail('${a.id}')"><img src="${a.file}" onerror="this.style.display='none'"><div><b>${a.title}</b><br><small>Photo ID: ${a.id} • ${a.date} • $${a.price}</small></div></div>`}
+function render(){ document.getElementById('galGrid').innerHTML=data.filter(x=>x.status!=='Package only').map(card).join(''); document.getElementById('removeList').innerHTML=data.map(a=>`<div style="display:flex;gap:10px;align-items:center;margin:8px 0"><img src="${a.file}" style="width:60px;height:60px;object-fit:cover;border-radius:8px"><span style="flex:1">${a.title} — ID: ${a.id} — ${a.status||'Public'} ${a.packageFor?'• For: '+a.packageFor:''}</span><button onclick="removePhoto('${a.id}')" style="background:#ff3b30;color:#fff;border:0;padding:8px 12px;border-radius:999px">Remove</button></div>`).join(''); }
+function show(id){['home','detailPage','admin'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0)}
+function openDetail(id){let a=data.find(x=>String(x.id)===String(id));let bonus=data.filter(x=>x.status==='Package only' && String(x.packageFor)===String(id));let bonusHtml=bonus.length?`<h3>Bonus Photos — Included in this Package</h3><div class="grid">`+bonus.map(b=>`<div class="card"><img src="${b.file}"><div><b>${b.title}</b><br><small>Package only • For Photo ID ${b.packageFor}</small></div></div>`).join('')+`</div>`:`<p><small>No bonus photos yet for this package. Add one in Owner Admin.</small></p>`;document.getElementById('detail').innerHTML=`<img src="${a.file}" style="width:100%;max-height:70vh;object-fit:contain;background:#111;border-radius:12px"><h2>${a.title}</h2><p>Photo ID: ${a.id} — ${a.date} — $${a.price} — 1 of 1 — Bungy727</p><button class="btn">Buy — $${a.price}</button><p><small>Contact: Bungyclips@gmail.com</small></p>`+bonusHtml;show('detailPage')}
+function quickPublish(){let f=document.getElementById('f').files[0];if(!f) return alert('Choose a photo first');let item={id:String(Date.now()),title:document.getElementById('t').value||f.name,date:document.getElementById('d').value||'2026-11-14',price:Number(document.getElementById('p').value||100),file:f.name,status:document.getElementById('status').value,packageFor:document.getElementById('pkgFor').value||''};let burgIdx=data.findIndex(x=>(x.title||'').toLowerCase().includes('burgundy'));if(burgIdx>-1) data.splice(burgIdx,0,item);else data.push(item);let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='artworks.json';a.click();alert('Downloaded new artworks.json. Upload artworks.json + '+f.name+' to GitHub together.');}
+function removePhoto(id){if(!confirm('Remove this photo from everywhere?'))return;data=data.filter(x=>String(x.id)!==String(id));render();let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='artworks.json';a.click();alert('Downloaded updated artworks.json. Upload it to GitHub to finish removal.');}
+</script></body></html>
