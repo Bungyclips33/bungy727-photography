@@ -1,0 +1,56 @@
+[
+  {
+    "id": "1",
+    "title": "Photograph 1",
+    "file": "photograph-2026-11-14-01.jpg",
+    "date": "2026-11-14",
+    "price": 100,
+    "status": "Public",
+    "packageFor": ""
+  },
+  {
+    "id": "2",
+    "title": "Photograph 2",
+    "file": "photograph-2026-11-14-02.jpg",
+    "date": "2026-11-14",
+    "price": 100,
+    "status": "Public",
+    "packageFor": ""
+  },
+  {
+    "id": "3",
+    "title": "Photograph 3",
+    "file": "photograph-2026-11-14-03.jpg",
+    "date": "2026-11-14",
+    "price": 100,
+    "status": "Public",
+    "packageFor": ""
+  },
+  {
+    "id": "4",
+    "title": "Photograph 4",
+    "file": "photograph-2026-11-14-04.jpg",
+    "date": "2026-11-14",
+    "price": 100,
+    "status": "Public",
+    "packageFor": ""
+  },
+  {
+    "id": "5",
+    "title": "Photograph 5",
+    "file": "photograph-2026-11-14-05.jpg",
+    "date": "2026-11-14",
+    "price": 100,
+    "status": "Public",
+    "packageFor": ""
+  },
+  {
+    "id": "6",
+    "title": "Man in Burgundy Suit",
+    "file": "photograph-2026-11-14-06.jpg",
+    "date": "2026-11-14",
+    "price": 100,
+    "status": "Public",
+    "packageFor": ""
+  }
+]
